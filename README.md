@@ -1,6 +1,8 @@
 # GameVault — Modern Gaming Dashboard & Library Manager
 
-GameVault is a personal gaming dashboard and library management application built with **React**, **Vite**, **TypeScript**, and **Tailwind CSS**. It is completely client-side, offline-first, and deployable as a static website on **GitHub Pages** with zero backend dependencies.
+GameVault is a personal gaming dashboard and library management application built with **React**, **Vite**, **TypeScript**, and **Tailwind CSS**. It is completely client-side, offline-first, installable as a **Progressive Web App (PWA)**, and deployed on **GitHub Pages** with zero backend dependencies.
+
+🔗 **Live App**: [https://frost730.github.io/gamevault/](https://frost730.github.io/gamevault/)
 
 ![GameVault Preview](https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=1200&auto=format&fit=crop)
 
@@ -38,10 +40,15 @@ GameVault is a personal gaming dashboard and library management application buil
   - Full JSON backup export and import with structure verification and confirmation modals.
   - One-click reload of curated sample library.
 
-- **🎨 Modern Gaming UI**:
+- **🎨 Modern Gaming UI & Mobile Navigation**:
   - Obsidian slate dark theme with neon cyan & electric violet accents.
-  - Light mode switch.
-  - Fully responsive on desktop, tablet, and mobile devices with collapsible navigation drawer.
+  - Zero-flicker light mode switch.
+  - Fully responsive on desktop, tablet, and mobile devices with collapsible navigation drawer and mobile bottom navigation bar (`MobileBottomNav`).
+
+- **📱 Progressive Web App & Goal Notifications**:
+  - Installable as a standalone desktop or mobile app with offline shell caching (`public/sw.js` and `public/manifest.json`).
+  - Browser install prompt (`PWAInstallPopup`) when visiting outside standalone mode.
+  - Optional browser Web Notifications for upcoming goal deadlines and milestones (`notificationService`).
 
 ---
 
@@ -66,9 +73,10 @@ GameVault is a personal gaming dashboard and library management application buil
 
 ### Installation & Local Run
 
-1. Clone or open the repository:
+1. Clone and enter the repository:
    ```bash
-   cd game_dashboard
+   git clone https://github.com/Frost730/gamevault.git
+   cd gamevault
    ```
 
 2. Install dependencies:
@@ -192,16 +200,16 @@ jobs:
 src/
 ├── components/
 │   ├── charts/         # Chart.js platform, genre, status, rating components
-│   ├── common/         # StatCard, Modal, ConfirmDialog, ProgressBar, GameCover
+│   ├── common/         # StatCard, Modal, ConfirmDialog, ProgressBar, GameCoverPlaceholder, PWAInstallPopup
 │   ├── games/          # GameCard, GameGrid, GameList, FilterPanel, SearchBar, Forms
 │   ├── goals/          # GoalCard, GoalFormModal
-│   └── layout/         # Sidebar, Navbar, Layout
-├── context/            # GameContext, GoalContext, ThemeContext
+│   └── layout/         # Sidebar, Navbar, MobileBottomNav, Layout
+├── context/            # GameContext, GoalContext, PWAContext, ThemeContext
 ├── data/               # initialGames & curated seed data
 ├── pages/              # Dashboard, Library, Filtered views, Statistics, Goals, Settings
-├── services/           # storageService (localStorage, schema migrations, import/export)
+├── services/           # storageService (localStorage, schema migrations, import/export), notificationService
 ├── types/              # Game, Goal, Settings, Filter interfaces
-└── utils/              # dynamic stats calculations, date & time formatters, JSON download
+└── utils/              # dynamic stats calculations, date & time formatters, JSON download, image compression
 ```
 
 ---
