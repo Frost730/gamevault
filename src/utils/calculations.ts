@@ -1,4 +1,4 @@
-import { Game, GamePlatform, GameGenre, GameStatus } from '../types';
+import { Game, GamePlatform, GameStatus } from '../types';
 
 export interface DashboardStats {
   totalGames: number;

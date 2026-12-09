@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef } from 'react';
 import { useGames } from '../context/GameContext';
 import { useGoals } from '../context/GoalContext';
 import { useTheme } from '../context/ThemeContext';
